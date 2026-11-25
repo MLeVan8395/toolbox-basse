@@ -1,6 +1,6 @@
 # Boîte à outils basse
 
-Une appli gratuite pour les bassistes : **gammes, modes et arpèges transposables**, placés automatiquement sur le manche dans la tonalité choisie, des **formules de basse dans quatre styles** (rock, reggae, funk, jazz) et des **jeux au métronome** pour les mettre en pratique.
+Une appli gratuite pour les bassistes : **gammes, modes et arpèges transposables**, placés automatiquement sur le manche dans la tonalité choisie, des **formules de basse dans six styles** (rock, country, reggae, funk, disco, jazz) et des **jeux au métronome** pour les mettre en pratique.
 
 C'est la petite sœur de la [Boîte à outils guitare](https://mlevan8395.github.io/toolbox-guitare/), conçue pour les élèves de basse musiques actuelles et jazz en conservatoire. Basse 4 cordes, partitions en clé de Fa.
 
@@ -24,7 +24,7 @@ Six onglets, chacun avec son sous-menu :
 | **Manche** | Toutes les notes (de 0 à 12) ; les mains (un doigt par case, jeu aux doigts : pouce en appui, index et majeur alternés, butée) ; cycle des quartes sur une corde, avec le cercle affiché |
 | **Gammes** | Premières gammes (majeure, mineure naturelle, pentatoniques, gamme blues, avec les doigts), modes et gammes dérivés ; en position, sur une octave (fondamentale sur la corde de Mi ou de La) ou le long d'une corde ; partition en clé de Fa sous chaque gamme ; à jouer au métronome sous le schéma, en noires, croches, triolets ou doubles croches, avec des motifs (tierces, quartes… triades, gammes brisées) |
 | **Arpèges** | Triades et fondamentale-quinte-octave, Maj7, 7, m7, m7♭5, dim7 : sur une octave (corde de Mi ou de La) et en diagonale ; à jouer au métronome, cycle des quartes en option |
-| **Styles** | Rock, reggae, funk, jazz : des formules de basse classées par difficulté, écrites en intervalles. Chaque formule s'affiche sur le manche et sur la portée dans l'accord choisi, puis se joue au métronome : toujours le même accord, cycle des quartes, ou une grille du style. La batterie et les accords accompagnent ; la basse, c'est l'élève |
+| **Styles** | Rock, country, reggae, funk, disco, jazz : des formules de basse classées par difficulté, écrites en intervalles. Chaque formule s'affiche sur le manche et sur la portée dans l'accord choisi, puis se joue au métronome : toujours le même accord, cycle des quartes, ou une grille du style. La batterie et les accords accompagnent ; la basse, c'est l'élève |
 | **Accordeur** | Accordeur chromatique au micro, réglé pour le grave de la basse (La de référence de 430 à 445 Hz), et les quatre cordes à vide à écouter |
 
 Tempo lent, moyen ou rapide, réglable de 5 en 5 ; croches droites ou swing, et clic sur 2 et 4 en option. Un bouton **Droitier / Gaucher** retourne tous les manches.

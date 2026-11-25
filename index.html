@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boîte à outils basse</title>
-<meta name="description" content="Gammes, modes, arpèges et formules de basse (rock, reggae, funk, jazz) transposables sur le manche, et jeux au métronome pour les mettre en pratique.">
+<meta name="description" content="Gammes, modes, arpèges et formules de basse (rock, country, reggae, funk, disco, jazz) transposables sur le manche, et jeux au métronome pour les mettre en pratique.">
 <meta name="theme-color" content="#19202a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icones/icone-192.png">
@@ -282,8 +282,8 @@ label.chk input{width:18px;height:18px;accent-color:var(--accent)}
     <p>La basse relie le rythme et l'harmonie : elle joue avec la batterie et donne la fondamentale des accords. Avant de chercher beaucoup de notes, il faut chercher la place : une fondamentale bien posée sur le premier temps vaut mieux qu'une ligne compliquée.</p>
     <h3>Comparer, toujours</h3>
     <p>La gamme majeure et l'arpège majeur servent de référence. Les autres gammes, les modes et les autres arpèges utilisent les mêmes intervalles, avec d'éventuelles altérations. S'entraîner à visualiser et à entendre ces différences est ce qui les rend vraiment utiles.</p>
-    <h3>Quatre styles</h3>
-    <p>L'onglet Styles propose des formules courantes en rock, en reggae, en funk et en jazz, de la plus simple à la plus fournie. Elles sont écrites en intervalles (1, 3, 5, ♭7…) : comme les schémas, elles se transposent sur n'importe quel accord. La basse étant accordée en quartes, une forme reste la même quand on la déplace d'une corde.</p>
+    <h3>Six styles</h3>
+    <p>L'onglet Styles propose des formules courantes en rock, en country, en reggae, en funk, en disco et en jazz, de la plus simple à la plus fournie. Elles sont écrites en intervalles (1, 3, 5, ♭7…) : comme les schémas, elles se transposent sur n'importe quel accord. La basse étant accordée en quartes, une forme reste la même quand on la déplace d'une corde.</p>
     <h3>Écouter, jouer, analyser</h3>
     <p>Pour assimiler pleinement une gamme, un arpège ou une formule, il est utile d'entraîner son oreille à les reconnaître, et de prendre le temps de les analyser : d'où viennent-ils, sur quel accord sonnent-ils, pourquoi fonctionnent-ils ici.</p>
     <h3>Un pas après l'autre</h3>
@@ -297,7 +297,7 @@ label.chk input{width:18px;height:18px;accent-color:var(--accent)}
 </section>
 
 </main>
-<footer class="meta" style="max-width:1100px;margin:0 auto;padding:0 20px 30px;text-align:center">Boîte à outils basse · <span id="appver">version 5</span><br><span style="font-size:12px">Sons : basse <a href="https://www.karoryfer.com/karoryfer-samples" target="_blank" rel="noopener">Karoryfer Samples</a> (CC BY 3.0) · batterie Virtuosity Drums et contrebasse <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">VSCO 2</a> (CC0)</span></footer>
+<footer class="meta" style="max-width:1100px;margin:0 auto;padding:0 20px 30px;text-align:center">Boîte à outils basse · <span id="appver">version 6</span><br><span style="font-size:12px">Sons : basse <a href="https://www.karoryfer.com/karoryfer-samples" target="_blank" rel="noopener">Karoryfer Samples</a> (CC BY 3.0) · batterie Virtuosity Drums et contrebasse <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">VSCO 2</a> (CC0)</span></footer>
 <script src="contenu/formes.js"></script>
 <script src="contenu/lignes.js"></script>
 <script>
@@ -484,6 +484,14 @@ function accomp(style,it,nx,k,t,dur,len){if(style&&style!=='none')ACC_T=t;
       if(p===0||p===3||p===10)dS('kick',tt,p===0?.95:.75);
       if(p===4||p===12)dS('caisse',tt,.85);else if(p===7||p===14)dS('caisse-ghost',tt,.35);
       const bn=FUNK_BASS.find(z=>z[0]===p);if(bn)aB(r+(bn[2]===7?Q.fifth:bn[2]),tt,dur*bn[1]/4*.9,.9,'eb');}
+    return;}
+  if(style==='country'){ // two-step : grosse caisse sur 1 et 3, caisse claire sur 2 et 4 ; le « chick » des accords sur 2 et 4
+    dS('hh-ferme',t,.4);dS('hh-doux',t+dur*.5,.28);
+    if(bb===0||bb===2)dS('kick',t,.85);else{dS('caisse',t,.7);if(!NOCH)organChord(it.pl.map(n=>n.m),t,dur*.28);}
+    return;}
+  if(style==='disco'){ // grosse caisse sur les quatre temps, caisse claire sur 2 et 4, charleston ouvert sur chaque contretemps
+    dS('kick',t,.9);if(bb===1||bb===3)dS('caisse',t,.8);
+    dS('hh-ferme',t,.3);dS('hh-ouvert',t+dur*.5,.42);
     return;}
   if(style==='reggae'){ // one drop : rien sur le 1, grosse caisse et cross-stick sur le 3 ; skank d'orgue sur chaque contretemps
     dS('hh-ferme',t,.35);dS('hh-doux',t+dur*(SWING?2/3:.5),.25);
@@ -841,7 +849,7 @@ function showTip(t){let el=$('ntTip');if(!el){el=document.createElement('div');e
 const BPM={lent:60,moyen:90,rapide:120};
 // Accompagnements : un son tenu (pad ou orgue) + basse et batterie ; le reggae a son skank au lieu du son tenu
 const ACCOPTS=[['none','Aucun : métronome seul'],['pop','Rock : pad, batterie'],['funk','Funk : pad, batterie'],['reggae','Reggae : skank d\'orgue, batterie'],['swing2','Jazz : orgue, batterie']];
-const ACCPAD={pop:'pad',funk:'pad',swing2:'orgue'};
+const ACCPAD={pop:'pad',funk:'pad',disco:'pad',swing2:'orgue'};
 // Articulation des croches en swing : la croche du temps est plus longue (liée) et plus douce,
 // celle du « et » plus courte et plus accentuée, surtout le « et » de 2 et de 4.
 function swingArt(beatInBar,off,beatDur){
@@ -1227,7 +1235,7 @@ function bassPlay(n,t,swing,get){const bd=60/BPMV,off=swing&&Math.abs(n.beat%1-.
   if(n.ghost){pluck(n.m,t+off,.5,.03);return;}
   let d=n.d;if(n.tieNext){const x=get(n.i+1);if(x&&x.tied)d+=x.d;}
   pluck(n.m,t+off,.56,swing&&n.d12===6&&!off?bd*2/3*.95:Math.max(.1,d*bd*.92-off));}
-// ===================== Styles : une formule de basse (rock, reggae, funk, jazz) sur le manche, sur la portée et au métronome =====================
+// ===================== Styles : une formule de basse (rock, country, reggae, funk, disco, jazz) sur le manche, sur la portée et au métronome =====================
 let NOCH=false; // accompagnement sans les accords (batterie seule)
 const QNOM={'':'Majeur','m':'Mineur','5':'Power chord','7':'7','Maj7':'Maj7','m7':'m7','m7♭5':'m7♭5','dim7':'dim7','6':'6','m6':'m6'};
 GAMES.push({id:'style',titre:'Formules de basse',

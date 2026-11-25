@@ -20,7 +20,7 @@ const CHAPITRES=[
   {"n":"Pentatonique mineure","notes":[[4,0,"1"],[4,3,"♭3"],[3,0,"4"],[3,2,"5"],[2,0,"♭7"],[2,2,"1"],[1,0,"♭3"],[1,2,"4"]],"doigts":1,"groupe":"En position"},
   {"n":"Gamme blues","notes":[[4,0,"1"],[4,3,"♭3"],[3,0,"4"],[3,1,"♭5"],[3,2,"5"],[2,0,"♭7"],[2,2,"1"],[1,0,"♭3"],[1,2,"4"],[1,3,"♭5"]],"doigts":1,"groupe":"En position"},
   {"n":"Pentatonique mineure, positions 5, 1 et 2","notes":[[4,-2,"♭7"],[4,0,"1"],[4,3,"♭3"],[4,5,"4"],[3,-2,"♭3"],[3,0,"4"],[3,2,"5"],[3,5,"♭7"],[2,-3,"5"],[2,0,"♭7"],[2,2,"1"],[2,5,"♭3"],[1,-3,"1"],[1,0,"♭3"],[1,2,"4"],[1,4,"5"]],"groupe":"En position"},
-  {"n":"Pentatonique majeure en diagonale","notes":[[4,0,"1"],[4,2,"2"],[3,-1,"3"],[3,2,"5"],[3,4,"6"],[2,2,"1"],[2,4,"2"],[1,1,"3"],[1,4,"5"],[1,6,"6"]],"groupe":"En diagonale","diag":true},
+  {"n":"Pentatonique majeure en diagonale","notes":[[4,0,"1"],[4,2,"2"],[4,4,"3"],[3,2,"5"],[3,4,"6"],[2,2,"1"],[2,4,"2"],[2,6,"3"],[1,4,"5"],[1,6,"6"]],"groupe":"En diagonale","diag":true},
   {"n":"Pentatonique mineure en diagonale","notes":[[4,-2,"♭7"],[4,0,"1"],[3,-2,"♭3"],[3,0,"4"],[3,2,"5"],[2,0,"♭7"],[2,2,"1"],[1,0,"♭3"],[1,2,"4"],[1,4,"5"]],"groupe":"En diagonale","diag":true}
 ]},
 {id:"modes",titre:"Modes et gammes dérivés",intro:"Sur une corde et en position.",formes:[
