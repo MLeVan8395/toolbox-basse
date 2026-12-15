@@ -26,6 +26,7 @@ Six onglets, chacun avec son sous-menu :
 | **Arpèges** | Triades et fondamentale-quinte-octave, Maj7, 7, m7, m7♭5, dim7 : sur une octave (corde de Mi ou de La) et en diagonale ; à jouer au métronome, cycle des quartes en option |
 | **Styles** | Rock, country, reggae, funk, disco, jazz : des formules de basse classées par difficulté, écrites en intervalles. Chaque formule s'affiche sur le manche et sur la portée dans l'accord choisi, puis se joue au métronome : toujours le même accord, cycle des quartes, ou une grille du style. La batterie et les accords accompagnent ; la basse, c'est l'élève |
 | **Accordeur** | Accordeur chromatique au micro, réglé pour le grave de la basse (La de référence de 430 à 445 Hz), et les quatre cordes à vide à écouter |
+| **Partager** | QR code et lien vers l'appli, ou vers la page en cours avec ses réglages (schéma et tonalité, formule, enchaînement, tempo) : pratique pour donner un exercice précis à travailler à la maison |
 
 Tempo lent, moyen ou rapide, réglable de 5 en 5 ; croches droites ou swing, et clic sur 2 et 4 en option. Un bouton **Droitier / Gaucher** retourne tous les manches.
 

@@ -64,6 +64,7 @@ main{max-width:1100px;margin:0 auto;padding:22px 20px 60px}
 h2{font-weight:700;font-size:1.6rem;margin:0 0 4px;text-wrap:balance}
 h3{font-size:1.05rem;margin:0 0 8px}
 .lead{color:var(--muted);margin:0 0 18px;max-width:68ch}
+.shqr{display:flex;justify-content:center}.shqr svg{width:min(260px,70vw);height:auto;border-radius:8px}
 .card{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .stack{display:grid;gap:16px}
@@ -296,14 +297,45 @@ label.chk input{width:18px;height:18px;accent-color:var(--accent)}
   </div>
 </section>
 
+<section class="panel" id="p-partager" aria-labelledby="h-share">
+  <h2 id="h-share">Partager</h2>
+  <p class="lead">Fais scanner le QR code avec l'appareil photo d'un téléphone ou d'une tablette, ou envoie le lien.</p>
+  <div class="card">
+    <div class="seg" role="group" aria-label="Que partager ?" style="margin:0 0 14px">
+      <button type="button" id="shApp" aria-pressed="false">L'appli</button>
+      <button type="button" id="shPg" aria-pressed="true">La page en cours</button>
+    </div>
+    <p id="shDesc" style="margin:0 0 14px"></p>
+    <div class="shqr" id="shQR"></div>
+    <input type="text" id="shUrl" readonly aria-label="Lien à partager" style="width:100%;margin:14px 0 10px;font-size:.85rem">
+    <div class="row">
+      <button type="button" id="shCopy" class="primary">Copier le lien</button>
+      <button type="button" id="shNative">Partager…</button>
+      <button type="button" id="shPng">Télécharger le QR code</button>
+      <span class="meta" id="shMsg" aria-live="polite"></span>
+    </div>
+    <p class="meta" style="margin:14px 0 0">La page partagée est la dernière que tu as ouverte : schéma et tonalité pour les gammes et les arpèges, formule, accord, enchaînement et tempo pour les styles et les jeux au métronome.</p>
+  </div>
+</section>
+
 </main>
-<footer class="meta" style="max-width:1100px;margin:0 auto;padding:0 20px 30px;text-align:center">Boîte à outils basse · <span id="appver">version 6</span><br><span style="font-size:12px">Sons : basse <a href="https://www.karoryfer.com/karoryfer-samples" target="_blank" rel="noopener">Karoryfer Samples</a> (CC BY 3.0) · batterie Virtuosity Drums et contrebasse <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">VSCO 2</a> (CC0)</span></footer>
+<footer class="meta" style="max-width:1100px;margin:0 auto;padding:0 20px 30px;text-align:center">Boîte à outils basse · <span id="appver">version 7</span><br><span style="font-size:12px">Sons : basse <a href="https://www.karoryfer.com/karoryfer-samples" target="_blank" rel="noopener">Karoryfer Samples</a> (CC BY 3.0) · batterie Virtuosity Drums et contrebasse <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener">VSCO 2</a> (CC0)</span></footer>
 <script src="contenu/formes.js"></script>
 <script src="contenu/lignes.js"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('bab-'+k);return v===null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem('bab-'+k,v);}catch(e){}}};
+// Page partagée par lien ou QR code : ?p=gammes-premieres&sh=0:3&key=5&bpm=70&sw=0 (+ réglages g… du jeu au métronome)
+const SITE='https://mlevan8395.github.io/toolbox-basse/';
+(function(){try{const q=new URLSearchParams(location.search),p=q.get('p');if(!p||!/^[a-z0-9-]+$/i.test(p))return;
+  store.set('route',p);
+  if(/^\d+:\d+$/.test(q.get('sh')||''))store.set('sh',q.get('sh'));
+  if(/^\d+$/.test(q.get('key')||''))store.set('key',q.get('key'));
+  const b=+q.get('bpm');if(b>=30&&b<=240)store.set('bpm',String(b));
+  if(q.has('sw'))store.set('swing',q.get('sw')==='1'?'1':'0');
+  q.forEach((v,k)=>{if(/^g[A-Za-z0-9_]+$/.test(k))store.set('g-'+k,v);});
+  history.replaceState(null,'',location.pathname+'#'+p);}catch(e){}})();
 
 // ===================== Théorie =====================
 const TUN={1:43,2:38,3:33,4:28},NS=4;           // basse 4 cordes, hauteurs réelles (Mi grave = E1) ; 1 = Sol, 4 = Mi grave
@@ -1350,10 +1382,11 @@ const MENU=[
  {id:'arpeges',t:'Arpèges',items:[{id:'triades',t:'Triades',view:'schema',chap:'arp-triades'},{id:'maj7',t:'Maj7',view:'schema',chap:'arp-maj7'},{id:'7',t:'7',view:'schema',chap:'arp-7'},{id:'m7',t:'m7',view:'schema',chap:'arp-m7'},{id:'m7b5',t:'m7♭5',view:'schema',chap:'arp-m7b5'},{id:'dim7',t:'dim7',view:'schema',chap:'arp-dim7'}]},
  // un sous-menu par style de contenu/lignes.js
  {id:'styles',t:'Styles',items:STY.map(S=>({id:S.id,t:S.t,view:'game',game:'style',style:S.id,desc:S.intro+' Choisis une formule : elle s\'affiche sur le manche et sur la portée, dans l\'accord choisi. Puis joue-la au métronome, avec la batterie.'}))},
- {id:'accordeur',t:'Accordeur',items:[{id:'basse',t:'Accordeur',view:'accordeur'}]}
+ {id:'accordeur',t:'Accordeur',items:[{id:'basse',t:'Accordeur',view:'accordeur'}]},
+ {id:'partager',t:'Partager',items:[{id:'lien',t:'Partager',view:'partager'}]}
 ].filter(t=>t.items.length);
 let CUR={},EMB=false; // EMB : le jeu au métronome est affiché sous le schéma (gammes, modes, arpèges)
-const PANELS=['schemas','jeux','notes','presentation','mains','accordeur'];
+const PANELS=['schemas','jeux','notes','presentation','mains','accordeur','partager'];
 function findRoute(h){
   for(const tab of MENU){if(h===tab.id)return [tab,tab.items[0]];for(const it of tab.items)if(h===tab.id+'-'+it.id)return [tab,it];}
   return null;
@@ -1361,7 +1394,7 @@ function findRoute(h){
 function route(){
   const h=location.hash.slice(1);
   const r=findRoute(h)||findRoute(store.get('route','presentation'))||[MENU[0],MENU[0].items[0]];
-  const [tab,it]=r;store.set('route',tab.id+'-'+it.id);
+  const [tab,it]=r;if(it.view!=='partager'){store.set('route',tab.id+'-'+it.id);LASTPAGE={h:tab.id+'-'+it.id,t:tab.t===it.t?it.t:tab.t+' · '+it.t,view:it.view};}
   if(RUN.on)stopGame();
   CUR=it;
   $('tabs').innerHTML=MENU.map(t=>`<a href="#${t.id}-${(t===tab?it:t.items[0]).id}"${t===tab?' aria-current="page"':''}>${esc(t.t)}</a>`).join('');
@@ -1376,8 +1409,84 @@ function route(){
   else{EMB=false;$('p-jeux').appendChild($('gCard'));}
   if(it.view==='game'){GI=Math.max(0,GAMES.findIndex(g=>g.id===it.game));renderGame();}
   if(it.view==='notes')renderNotes();
+  if(it.view==='partager')renderShare();
   if(it.view!=='accordeur')tunerStop();
   window.scrollTo(0,0);
+}
+const QR=(()=>{
+  const ECC=[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+  const NB=[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49];
+  const rawMods=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36;}return r;};
+  const dataCW=v=>Math.floor(rawMods(v)/8)-ECC[v]*NB[v];
+  const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x;}return z&255;};
+  const divisor=d=>{const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1];}root=mul(root,2);}return r;};
+  const remainder=(data,div)=>{const r=div.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>{r[i]^=mul(c,f);});}return r;};
+  const alignPos=v=>{if(v===1)return[];const n=Math.floor(v/7)+2,step=v===32?26:Math.ceil((v*4+4)/(n*2-2))*2,res=[6];for(let p=v*4+10;res.length<n;p-=step)res.splice(1,0,p);return res;};
+  const bit=(x,i)=>((x>>>i)&1)!==0;
+  const MASK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,
+    (x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+  function encode(text){
+    const bytes=Array.from(new TextEncoder().encode(text));
+    let v=1;for(;v<=40;v++)if(4+(v<10?8:16)+8*bytes.length<=dataCW(v)*8)break;
+    if(v>40)throw new Error('Texte trop long pour un QR code');
+    const bb=[],put=(val,len)=>{for(let i=len-1;i>=0;i--)bb.push((val>>>i)&1);};
+    put(4,4);put(bytes.length,v<10?8:16);bytes.forEach(b=>put(b,8));
+    const cap=dataCW(v)*8;put(0,Math.min(4,cap-bb.length));put(0,(8-bb.length%8)%8);
+    for(let p=0xEC;bb.length<cap;p^=0xEC^0x11)put(p,8);
+    const data=[];for(let i=0;i<bb.length;i+=8){let b=0;for(let j=0;j<8;j++)b=b<<1|bb[i+j];data.push(b);}
+    // blocs et correction d'erreurs
+    const nb=NB[v],ec=ECC[v],raw=Math.floor(rawMods(v)/8),nShort=nb-raw%nb,shortLen=Math.floor(raw/nb),div=divisor(ec),blocks=[];
+    for(let i=0,k=0;i<nb;i++){const dat=data.slice(k,k+shortLen-ec+(i<nShort?0:1));k+=dat.length;const e=remainder(dat,div);if(i<nShort)dat.push(0);blocks.push(dat.concat(e));}
+    const cw=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==shortLen-ec||j>=nShort)cw.push(b[i]);});
+    // matrice
+    const size=v*4+17,M=[...Array(size)].map(()=>Array(size).fill(false)),F=[...Array(size)].map(()=>Array(size).fill(false));
+    const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true;};
+    for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+    [[3,3],[size-4,3],[3,size-4]].forEach(([x,y])=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),xx=x+dx,yy=y+dy;if(xx>=0&&xx<size&&yy>=0&&yy<size)set(xx,yy,d!==2&&d!==4);}});
+    const ap=alignPos(v),na=ap.length;
+    for(let i=0;i<na;i++)for(let j=0;j<na;j++){if((i===0&&j===0)||(i===0&&j===na-1)||(i===na-1&&j===0))continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);}
+    const fmt=mask=>{const d=(0<<3)|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(d<<10|r)^0x5412;
+      for(let i=0;i<=5;i++)set(8,i,bit(b,i));set(8,7,bit(b,6));set(8,8,bit(b,7));set(7,8,bit(b,8));for(let i=9;i<15;i++)set(14-i,8,bit(b,i));
+      for(let i=0;i<8;i++)set(size-1-i,8,bit(b,i));for(let i=8;i<15;i++)set(8,size-15+i,bit(b,i));set(8,size-8,true);};
+    fmt(0);
+    if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=v<<12|r;for(let i=0;i<18;i++){const a=size-11+i%3,c=Math.floor(i/3);set(a,c,bit(b,i));set(c,a,bit(b,i));}}
+    let i=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;if(!F[y][x]&&i<cw.length*8){M[y][x]=bit(cw[i>>>3],7-(i&7));i++;}}}
+    const apply=m=>{for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!F[y][x]&&MASK[m](x,y))M[y][x]=!M[y][x];};
+    const penalty=()=>{let p=0,dark=0;const lines=[];for(let y=0;y<size;y++){lines.push(M[y].map(d=>d?1:0).join(''));}for(let x=0;x<size;x++)lines.push(M.map(r=>r[x]?1:0).join(''));
+      lines.forEach(s=>{const re=/0{5,}|1{5,}/g;let m;while((m=re.exec(s)))p+=m[0].length-2;const pad='0000'+s+'0000';for(const pat of['00001011101','10111010000']){let k=pad.indexOf(pat);while(k>=0){p+=40;k=pad.indexOf(pat,k+1);}}});
+      for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3;}
+      M.forEach(r=>r.forEach(d=>{if(d)dark++;}));p+=10*Math.floor(Math.abs(dark*20-size*size*10)/(size*size));return p;};
+    let best=0,bp=Infinity;for(let m=0;m<8;m++){apply(m);fmt(m);const p=penalty();if(p<bp){bp=p;best=m;}apply(m);}
+    apply(best);fmt(best);return M;
+  }
+  function svg(text,px){const M=encode(text),n=M.length,q=4,W=n+2*q;let d='';
+    M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x+q} ${y+q}h1v1h-1z`;}));
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" width="${px||W*6}" height="${px||W*6}" shape-rendering="crispEdges" role="img" aria-label="QR code"><rect width="${W}" height="${W}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;}
+  return {encode,svg};
+})();
+
+// ===================== Partager : l'appli, ou la dernière page consultée avec ses réglages =====================
+let LASTPAGE=null,SHARE_WHAT=store.get('share','page');
+function pageLink(){
+  if(!LASTPAGE)return {url:SITE,desc:'la présentation'};
+  const q=new URLSearchParams();q.set('p',LASTPAGE.h);let desc=LASTPAGE.t;
+  if(LASTPAGE.view==='schema'){q.set('sh',SH.ch+':'+SH.f);q.set('key',String(SH.key));
+    const o=$('shSel').options[$('shSel').selectedIndex];if(o)desc+=' : '+o.text;desc+=', en '+KEYS[SH.key][0];}
+  const C=CHAPITRES[SH.ch],emb=LASTPAGE.view==='schema'&&C&&(isScaleChap(C)||C.id.startsWith('arp-'));
+  if(LASTPAGE.view==='game'||emb){$('gOpts').querySelectorAll('select').forEach(sel=>{if(sel.id)q.set(sel.id,sel.value);if(/^gFo_/.test(sel.id)&&sel.selectedIndex>=0)desc+=', formule '+sel.options[sel.selectedIndex].text;});
+    q.set('bpm',String(BPMV));q.set('sw',SWING?'1':'0');desc+=', tempo '+BPMV+(SWING?', swing':'');}
+  return {url:SITE+'?'+q.toString(),desc};}
+function renderShare(){
+  const pg=SHARE_WHAT==='page',L=pg?pageLink():{url:SITE,desc:"La Boîte à outils basse : manche, gammes, arpèges, styles, jeux au métronome et accordeur."};
+  $('shApp').setAttribute('aria-pressed',!pg);$('shPg').setAttribute('aria-pressed',pg);
+  $('shDesc').textContent=pg?'Page : '+L.desc+'. En ouvrant ce lien, on arrive directement sur cette page, avec les mêmes réglages. Pratique pour donner un exercice précis à travailler à la maison.':L.desc;
+  $('shQR').innerHTML=QR.svg(L.url,260);$('shUrl').value=L.url;$('shMsg').textContent='';
+  $('shNative').hidden=!navigator.share;
+  $('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText(L.url);}catch(e){$('shUrl').select();try{document.execCommand('copy');}catch(e2){}}$('shMsg').textContent='Lien copié.';};
+  $('shNative').onclick=()=>{navigator.share({title:'Boîte à outils basse',text:pg?'À travailler : '+L.desc:'La Boîte à outils basse',url:L.url}).catch(()=>{});};
+  $('shPng').onclick=()=>{const M=QR.encode(L.url),n=M.length,sc=12,q=4,W=(n+2*q)*sc,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,W,W);x.fillStyle='#000';M.forEach((r,yy)=>r.forEach((d,xx)=>{if(d)x.fillRect((xx+q)*sc,(yy+q)*sc,sc,sc);}));
+    const a=document.createElement('a');a.download=pg?'qr-page-boite-a-outils-basse.png':'qr-boite-a-outils-basse.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();};
 }
 function setHand(g){LEFTY=g;store.set('main',g?'G':'D');$('hD').setAttribute('aria-pressed',!g);$('hG').setAttribute('aria-pressed',g);if(CUR.view==='schema')renderShape();if(CUR.view==='notes')renderNotes();if(CUR.view==='game'&&!RUN.on)preview();}
 function setThemeBtn(){const l=document.documentElement.getAttribute('data-theme')==='light';$('theme').textContent=l?'☾ Sombre':'☀ Clair';}
@@ -1419,6 +1528,7 @@ function start(){
   $('hD').onclick=()=>setHand(false);$('hG').onclick=()=>setHand(true);$('hD').setAttribute('aria-pressed',!LEFTY);$('hG').setAttribute('aria-pressed',LEFTY);
   $('theme').onclick=()=>{const l=document.documentElement.getAttribute('data-theme')==='light';document.documentElement.setAttribute('data-theme',l?'dark':'light');store.set('theme',l?'dark':'light');setThemeBtn();};
   setThemeBtn();
+  const shSet=w=>{SHARE_WHAT=w;store.set('share',w);renderShare();};$('shApp').onclick=()=>shSet('app');$('shPg').onclick=()=>shSet('page');
   window.addEventListener('hashchange',route);route();
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(RUN.on)stopGame();tunerStop();}});
   // appli installable
